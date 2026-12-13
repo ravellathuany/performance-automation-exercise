@@ -1,0 +1,45 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: test/k6/evidencias/pedidos-erros.test.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+     scenarios: (100.00%) 1 scenario, 20 max VUs, 1m35s max duration (incl. graceful stop):
+              * pedidos_carga_crescente: Up to 20 looping VUs for 1m30s over 4 stages (gracefulRampDown: 5s, gracefulStop: 30s)
+  █ THRESHOLDS 
+    erros_aplicacao{endpoint:orders_create}
+    ✗ 'rate<0.01' rate=85.46%
+  █ TOTAL RESULTS 
+    checks_total.......: 3032   31.329665/s
+    checks_succeeded...: 44.52% 1350 out of 3032
+    checks_failed......: 55.47% 1682 out of 3032
+    ✓ register: status 201
+    ✓ register: retorna id do usuário
+    ✓ login: status 200
+    ✓ login: retorna token
+    ✓ cart: status 201
+    ✗ orders create: status 201
+      ↳  14% — ✓ 143 / ✗ 841
+    ✗ orders create: status PENDING
+      ↳  14% — ✓ 143 / ✗ 841
+    CUSTOM
+    erros_aplicacao................: 41.88% 841 out of 2008
+      { endpoint:orders_create }...: 85.46% 841 out of 984
+    pedidos_criados................: 143    1.477619/s
+    HTTP
+    http_req_duration..............: avg=29.8ms min=0s    med=14.71ms max=67.3ms p(90)=62.28ms p(95)=63.33ms p(99)=65.46ms
+      { expected_response:true }...: avg=8.08ms min=0s    med=114.3µs max=66.2ms p(90)=57.29ms p(95)=61.15ms p(99)=63.72ms
+    http_req_failed................: 41.88% 841 out of 2008
+    http_reqs......................: 2008   20.74867/s
+    EXECUTION
+    iteration_duration.............: avg=1.06s  min=1.05s med=1.06s   max=1.06s  p(90)=1.06s   p(95)=1.06s   p(99)=1.06s  
+    iterations.....................: 984    10.167675/s
+    vus............................: 3      min=0           max=20
+    vus_max........................: 20     min=20          max=20
+    NETWORK
+    data_received..................: 881 kB 9.1 kB/s
+    data_sent......................: 629 kB 6.5 kB/s
+time="2026-12-13T09:38:36-04:00" level=error msg="thresholds on metrics 'erros_aplicacao{endpoint:orders_create}' have been crossed"

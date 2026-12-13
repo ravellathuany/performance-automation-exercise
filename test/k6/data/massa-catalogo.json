@@ -1,0 +1,22 @@
+[
+  { "termo": "notebook", "categoria": "Computers", "minPrice": 500, "maxPrice": 5000 },
+  { "termo": "smartphone", "categoria": "Smartphones", "minPrice": 100, "maxPrice": 3000 },
+  { "termo": "headphone", "categoria": "Audio", "minPrice": 50, "maxPrice": 2000 },
+  { "termo": "keyboard", "categoria": "Gaming", "minPrice": 50, "maxPrice": 1500 },
+  { "termo": "monitor", "categoria": "Electronics", "minPrice": 300, "maxPrice": 4000 },
+  { "termo": "livro", "categoria": "Books", "minPrice": 10, "maxPrice": 500 },
+  { "termo": "cadeira", "categoria": "Home", "minPrice": 200, "maxPrice": 3000 },
+  { "termo": "camera", "categoria": "Electronics", "minPrice": 500, "maxPrice": 5500 },
+  { "termo": "tv", "categoria": "Electronics", "minPrice": 1000, "maxPrice": 5600 },
+  { "termo": "shoes", "categoria": "Sports", "minPrice": 50, "maxPrice": 1000 },
+  { "termo": "pro", "categoria": "Computers", "minPrice": 1000, "maxPrice": 5600 },
+  { "termo": "wireless", "categoria": "Audio", "minPrice": 100, "maxPrice": 2500 },
+  { "termo": "gaming", "categoria": "Gaming", "minPrice": 200, "maxPrice": 5000 },
+  { "termo": "digital", "categoria": "Electronics", "minPrice": 100, "maxPrice": 5000 },
+  { "termo": "ergonomica", "categoria": "Home", "minPrice": 300, "maxPrice": 4000 },
+  { "termo": "javascript", "categoria": "Books", "minPrice": 20, "maxPrice": 1000 },
+  { "termo": "running", "categoria": "Sports", "minPrice": 80, "maxPrice": 2000 },
+  { "termo": "smart", "categoria": "Smartphones", "minPrice": 500, "maxPrice": 5600 },
+  { "termo": "x", "categoria": "Smartphones", "minPrice": 50, "maxPrice": 5600 },
+  { "termo": "qualidade", "categoria": "Kitchen", "minPrice": 50, "maxPrice": 3000 }
+]

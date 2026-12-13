@@ -1,0 +1,122 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: test/k6/ecommerce.test.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+     scenarios: (100.00%) 2 scenarios, 310 max VUs, 2m50s max duration (incl. graceful stop):
+              * compradores_modelo_fechado: Up to 10 looping VUs for 2m30s over 3 stages (gracefulRampDown: 10s, exec: jornadaCompraScenario, gracefulStop: 30s)
+              * catalogo_modelo_aberto: Up to 30.00 iterations/s for 1m50s over 3 stages (maxVUs: 30-300, exec: navegacaoCatalogoScenario, startTime: 30s, gracefulStop: 30s)
+time="2026-12-12T15:09:43-04:00" level=info msg="setup: tipo de teste=load, 10 categorias carregadas, token obtido" source=console
+  █ THRESHOLDS 
+    checks
+    ✗ 'rate>0.90' rate=89.66%
+    duracao_jornada_compra
+    ✓ 'p(95)<20000' p(95)=14.13s
+    erros_aplicacao
+    ✗ 'rate<0.01' rate=14.99%
+      {endpoint:auth_login}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:auth_register}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:cart_add_item}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:orders_create}
+      ✗ 'rate<0.01' rate=72.34%
+      {endpoint:orders_list}
+      ✗ 'rate<0.01' rate=58.98%
+      {endpoint:product_detail}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:product_stock}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:products_list}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:search_products}
+      ✓ 'rate<0.01' rate=0.00%
+    http_req_duration
+    ✗ 'avg<400' avg=796.54ms
+    ✗ 'p(95)<1500' p(95)=2.5s
+      {endpoint:auth_login}
+      ✓ 'avg<400' avg=15.24ms
+      {endpoint:auth_register}
+      ✓ 'avg<400' avg=15.36ms
+      {endpoint:cart_add_item}
+      ✓ 'avg<400' avg=287.67µs
+      {endpoint:orders_create}
+      ✓ 'avg<400' avg=57.39ms
+      {endpoint:orders_list}
+      ✓ 'avg<400' avg=58.11ms
+      {endpoint:product_detail}
+      ✓ 'avg<400' avg=98.74µs
+      {endpoint:product_stock}
+      ✓ 'avg<400' avg=357.72µs
+      {endpoint:products_list}
+      ✗ 'avg<400' avg=1.49s
+      {endpoint:search_products}
+      ✗ 'avg<400' avg=1.77s
+    pedidos_criados
+    ✓ 'count>0' count=26
+  █ TOTAL RESULTS 
+    checks_total.......: 15867  100.125793/s
+    checks_succeeded...: 89.66% 14227 out of 15867
+    checks_failed......: 10.33% 1640 out of 15867
+    ✓ setup: API disponível
+    ✓ login: status 200
+    ✓ login: retorna token
+    ✓ register: status 201
+    ✓ register: retorna id do usuário
+    ✓ products: status 200
+    ✓ products: retorna lista de itens
+    ✓ product detail: status 200
+    ✓ product detail: id correto
+    ✓ cart: status 201
+    ✗ orders create: status 201
+      ↳  27% — ✓ 26 / ✗ 68
+    ✗ orders create: status PENDING
+      ↳  27% — ✓ 26 / ✗ 68
+    ✗ orders list: status 200
+      ↳  41% — ✓ 1046 / ✗ 1504
+    ✓ search: status 200
+    ✓ search: retorna lista de itens
+    ✓ stock: status 200
+    CUSTOM
+    duracao_jornada_compra...........: avg=11.71s   min=8.39s   med=11.66s   max=15.62s  p(90)=13.72s   p(95)=14.13s   p(99)=15.22s 
+    erros_aplicacao..................: 14.99% 1572 out of 10483
+      { endpoint:auth_login }........: 0.00%  0 out of 95
+      { endpoint:auth_register }.....: 0.00%  0 out of 94
+      { endpoint:cart_add_item }.....: 0.00%  0 out of 94
+      { endpoint:orders_create }.....: 72.34% 68 out of 94
+      { endpoint:orders_list }.......: 58.98% 1504 out of 2550
+      { endpoint:product_detail }....: 0.00%  0 out of 94
+      { endpoint:product_stock }.....: 0.00%  0 out of 2456
+      { endpoint:products_list }.....: 0.00%  0 out of 2550
+      { endpoint:search_products }...: 0.00%  0 out of 2456
+    pedidos_criados..................: 26     0.164068/s
+    usuarios_cadastrados.............: 94     0.59317/s
+    HTTP
+    http_req_duration................: avg=796.54ms min=0s      med=62.21ms  max=2.52s   p(90)=2.49s    p(95)=2.5s     p(99)=2.51s  
+      { endpoint:auth_login }........: avg=15.24ms  min=12.66ms med=15.01ms  max=26.35ms p(90)=15.48ms  p(95)=16.22ms  p(99)=24.15ms
+      { endpoint:auth_register }.....: avg=15.36ms  min=14.5ms  med=15.09ms  max=25.62ms p(90)=15.82ms  p(95)=16.11ms  p(99)=21.82ms
+      { endpoint:cart_add_item }.....: avg=287.67µs min=0s      med=0s       max=6.99ms  p(90)=748.47µs p(95)=981.87µs p(99)=2.71ms 
+      { endpoint:orders_create }.....: avg=57.39ms  min=49.87ms med=56.77ms  max=77.53ms p(90)=63.68ms  p(95)=64.89ms  p(99)=68.18ms
+      { endpoint:orders_list }.......: avg=58.11ms  min=49.02ms med=59.02ms  max=79.45ms p(90)=63.02ms  p(95)=64.18ms  p(99)=66.63ms
+      { endpoint:product_detail }....: avg=98.74µs  min=0s      med=0s       max=3.82ms  p(90)=102.12µs p(95)=590.45µs p(99)=1.39ms 
+      { endpoint:product_stock }.....: avg=357.72µs min=0s      med=0s       max=15.39ms p(90)=869.8µs  p(95)=1.02ms   p(99)=1.32ms 
+      { endpoint:products_list }.....: avg=1.49s    min=51.58ms med=813.18ms max=2.52s   p(90)=2.5s     p(95)=2.51s    p(99)=2.51s  
+      { endpoint:search_products }...: avg=1.77s    min=49.42ms med=2s       max=2.02s   p(90)=2.01s    p(95)=2.01s    p(99)=2.01s  
+      { expected_response:true }.....: avg=926.84ms min=0s      med=202.93ms max=2.52s   p(90)=2.5s     p(95)=2.5s     p(99)=2.51s  
+    http_req_failed..................: 14.99% 1572 out of 10485
+    http_reqs........................: 10485  66.163669/s
+    EXECUTION
+    dropped_iterations...............: 108    0.681514/s
+    iteration_duration...............: avg=3.71s    min=169.5ms med=2.9s     max=17.29s  p(90)=4.57s    p(95)=4.58s    p(99)=14.22s 
+    iterations.......................: 2550   16.091307/s
+    vus..............................: 1      min=0             max=146
+    vus_max..........................: 148    min=40            max=148
+    NETWORK
+    data_received....................: 13 MB  84 kB/s
+    data_sent........................: 1.9 MB 12 kB/s
+time="2026-12-12T15:12:22-04:00" level=error msg="thresholds on metrics 'checks, erros_aplicacao, erros_aplicacao{endpoint:orders_create}, erros_aplicacao{endpoint:orders_list}, http_req_duration, http_req_duration{endpoint:products_list}, http_req_duration{endpoint:search_products}' have been crossed"
